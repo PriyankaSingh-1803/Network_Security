@@ -8,9 +8,15 @@ certifi
 pymongo[srv]==3.11
 scikit-learn
 pyaml
+dill
 mlflow
 
+dagshub
 
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
 
 
 
