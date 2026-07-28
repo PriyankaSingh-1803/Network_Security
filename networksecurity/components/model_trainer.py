@@ -2,6 +2,9 @@ import sys
 import os
 import mlflow
 import mlflow.sklearn
+
+import dagshub
+
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
 
@@ -34,6 +37,7 @@ class ModelTrainer:
     # track mlflow
         
     def track_mlflow(self, best_model, classificationmetric):
+        dagshub.init(repo_owner='SPriyanka18', repo_name='Network_Security', mlflow=True)
         with mlflow.start_run():
             f1_score = classificationmetric.f1_score
             precision_score = classificationmetric.precision_score
@@ -126,7 +130,7 @@ class ModelTrainer:
                 obj=network_model)
         
         #model pusher
-        save_object("final_model/model.pkl",best_model)
+        save_object("final_models/model.pkl",best_model)
         
         ## Model trainer artifact
         model_trainer_artifact = ModelTrainerArtifact(trained_model_file_path = self.model_trainer_config.trained_model_file_path,

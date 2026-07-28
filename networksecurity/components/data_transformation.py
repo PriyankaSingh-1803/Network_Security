@@ -83,6 +83,9 @@ class DataTransformation:
             save_numpy_array_data(self.data_transformation_config.transformed_train_file_path, array = train_arr,)
             save_numpy_array_data(self.data_transformation_config.transformed_test_file_path, array = test_arr,)
             save_object(self.data_transformation_config.transformed_object_file_path, preprocessor_object,)
+            save_object(self.data_transformation_config.transformed_object_file_path, preprocessor_object)
+            
+            save_object("final_models/preprocessor.pkl", preprocessor_object,)
             
             
             #preparing artifact
@@ -97,6 +100,7 @@ class DataTransformation:
             
         except Exception as e:
             raise NetworkSecurityException(e, sys) from e
+        
         
             
 
