@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Network Security - Phishing URL Detection</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h1 class="h4 mb-3">Network Security &mdash; Phishing URL Detection</h1>
+            <p class="text-muted">Train the model on the latest data, or upload a CSV of URL features to get predictions.</p>
+
+            <hr>
+
+            <h2 class="h6">1. Train the model</h2>
+            <button id="train-btn" class="btn btn-primary mb-2">Run Training Pipeline</button>
+            <div id="train-status" class="small text-muted"></div>
+
+            <hr>
+
+            <h2 class="h6">2. Predict on a CSV file</h2>
+            <form action="/predict" method="post" enctype="multipart/form-data">
+              <div class="mb-3">
+                <input class="form-control" type="file" name="file" accept=".csv" required>
+              </div>
+              <button type="submit" class="btn btn-success">Upload &amp; Predict</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('train-btn').addEventListener('click', async () => {
+      const statusEl = document.getElementById('train-status');
+      statusEl.textContent = 'Training in progress... this may take a while.';
+      try {
+        const res = await fetch('/train');
+        const data = await res.json();
+        statusEl.textContent = data.message || 'Training finished.';
+      } catch (err) {
+        statusEl.textContent = 'Training failed: ' + err;
+      }
+    });
+  </script>
+</body>
+</html>
