@@ -1,0 +1,15 @@
+venv/
+env/
+.git/
+.github/
+__pycache__/
+*.pyc
+logs/
+networksecurity/exception/logs/
+Artifacts/
+mlruns/
+mlflow.db
+.env
+.ipynb_checkpoints/
+NetworkSecurity.egg-info/
+prediction_output/
