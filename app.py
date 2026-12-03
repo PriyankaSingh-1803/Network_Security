@@ -35,7 +35,7 @@ client = pymongo.MongoClient(mongo_db_url, tlsCAFile=ca)
 from networksecurity.constant.training_pipeline import DATA_INGESTION_COLLECTION_NAME
 from networksecurity.constant.training_pipeline import DATA_INGESTION_DATABASE_NAME
 
-database = client[D  ATA_INGESTION_DATABASE_NAME]
+database = client[DATA_INGESTION_DATABASE_NAME]
 collection = database[DATA_INGESTION_COLLECTION_NAME]
 
 app = FastAPI()

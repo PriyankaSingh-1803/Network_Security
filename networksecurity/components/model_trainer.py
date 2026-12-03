@@ -21,7 +21,7 @@ from sklearn.metrics import r2_score
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import (
-    AdaBoostClassifier,
+    AdaBoostClassifier,  
     GradientBoostingClassifier,
     RandomForestClassifier,
 )
